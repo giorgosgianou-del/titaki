@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine 💖</title>
+
+<style>
+  /* Body & background */
+  body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    font-family: 'Segoe UI', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    position: relative;
+  }
+
+  /* Card container */
+  .card {
+    background: rgba(255,255,255,0.1);
+    padding: 40px;
+    border-radius: 25px;
+    text-align: center;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    z-index: 2;
+  }
+
+  h1 {
+    color: #fff;
+    font-size: 1.8rem;
+    margin-bottom: 40px;
+    line-height: 1.4;
+  }
+
+  .buttons {
+    position: relative;
+    height: 120px;
+  }
+
+  button {
+    padding: 14px 28px;
+    font-size: 1.1rem;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    position: absolute;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+  }
+
+  #yes {
+    background: #ff4d6d;
+    color: white;
+    left: 50%;
+    transform: translateX(-120%);
+  }
+
+  #no {
+    background: #eee;
+    color: #999;
+    left: 50%;
+    transform: translateX(20%);
+  }
+
+  #yes:hover {
+    transform: translateX(-120%) scale(1.08);
+  }
+
+  /* Hearts animation */
+  .heart {
+    position: absolute;
+    font-size: 1.5rem;
+    animation: floatUp 4s linear forwards;
+    pointer-events: none;
+  }
+
+  @keyframes floatUp {
+    0% { transform: translateY(0) scale(1); opacity:1; }
+    100% { transform: translateY(-600px) scale(1.5); opacity:0; }
+  }
+
+  /* Confetti */
+  .confetti {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background-color: #ff4d6d;
+    opacity: 0.9;
+    pointer-events: none;
+    animation: fall 3s linear forwards;
+  }
+
+  @keyframes fall {
+    0% { transform: translateY(0) rotate(0deg); opacity:1; }
+    100% { transform: translateY(600px) rotate(360deg); opacity:0; }
+  }
+</style>
+</head>
+
+<body>
+<div class="card">
+  <h1>μπουρμπουλινατσιιιι μου 💖<br>do you want to be my Valentine?</h1>
+  <div class="buttons">
+    <button id="yes">Yes 💘</button>
+    <button id="no">No 😭</button>
+  </div>
+</div>
+
+<script>
+  const noBtn = document.getElementById('no');
+  const yesBtn = document.getElementById('yes');
+  const body = document.body;
+
+  // Make "No" impossible
+  noBtn.addEventListener('mouseenter', () => {
+    const x = Math.random() * 300 - 150;
+    const y = Math.random() * 150 - 75;
+    noBtn.style.transform = `translate(${x}px, ${y}px)`;
+  });
+  noBtn.addEventListener('click', (e) => e.preventDefault());
+
+  // Function to create a heart
+  function createHeart() {
+    const heart = document.createElement('div');
+    heart.classList.add('heart');
+    heart.textContent = '❤️';
+    heart.style.left = Math.random() * window.innerWidth + 'px';
+    heart.style.fontSize = (Math.random() * 24 + 20) + 'px';
+    body.appendChild(heart);
+    setTimeout(() => heart.remove(), 4000);
+  }
+
+  // Function to create confetti
+  function createConfetti() {
+    const confetti = document.createElement('div');
+    confetti.classList.add('confetti');
+    confetti.style.left = Math.random() * window.innerWidth + 'px';
+    confetti.style.backgroundColor = `hsl(${Math.random()*360}, 70%, 60%)`;
+    body.appendChild(confetti);
+    setTimeout(() => confetti.remove(), 3000);
+  }
+
+  // Clicking "Yes" triggers confetti + hearts + final message
+  yesBtn.addEventListener('click', () => {
+    // Create hearts and confetti rapidly
+    let i = 0;
+    const interval = setInterval(() => {
+      createHeart();
+      createConfetti();
+      i++;
+      if(i > 50) clearInterval(interval);
+    }, 50);
+
+    // Show final message after short delay
+    setTimeout(() => {
+      body.innerHTML = `
+        <div style="
+          height:100vh;
+          display:flex;
+          justify-content:center;
+          align-items:center;
+          background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+          font-family:Segoe UI,sans-serif;
+          text-align:center;
+        ">
+          <h1 style="color:white; font-size:3rem;">
+            YAAAY 💖💖💖<br>
+            You're officially my Valentine 😘
+          </h1>
+        </div>
+      `;
+    }, 3000);
+  });
+</script>
+</body>
+</html>
